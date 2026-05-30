@@ -1,11 +1,11 @@
-/*
-1. Update your BitcoinRates component to use a custom hook for 
-extracting the external data synchronization process
-2. Extension: Implement useReducer to handle the internal state 
-management of your custom hook*/
-
 import { useEffect } from "react";
 import { useState } from "react";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Box from "@mui/material/Box";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
 
 const currencies = ["USD", "AUD", "NZD", "GBP", "EUR", "SGD"];
 
@@ -43,15 +43,46 @@ export default function BitcoinRates() {
   ));
 
   return (
-    <div className="BitcoinRates componentBox">
-      <h3>Bitcoin Exchange Rate</h3>
-      <label>
-        Choose currency:
-        <select value={currency} onChange={(e) => setCurrency(e.target.value)}>
-          {options}
-        </select>
-      </label>
-      <p>Price: ${price}</p>
-    </div>
+    <Box sx={{ minWidth: 120 }}>
+      <FormControl fullWidth>
+        <InputLabel id="demo-simple-select-label">
+          Currency for Bitcoin Exchange Rate
+        </InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={currency}
+          label="Bitcoin Exchange Rate"
+          onChange={(e) => setCurrency(e.target.value)}
+        >
+          {currencies.map((curr) => (
+            <MenuItem value={curr} key={curr}>
+              {curr}
+            </MenuItem>
+          ))}
+        </Select>
+        <p>Price: ${price}</p>
+      </FormControl>
+    </Box>
   );
 }
+
+/* <Box sx={{ minWidth: 120 }}>
+      <FormControl fullWidth>
+        <InputLabel id="demo-simple-select-label">Bitcoin Exchange Rate</InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+          value={currency}
+          label="Bitcoin Exchange Rate"
+          onChange={(e) => setCurrency(e.target.value)}
+        >
+          {currencies.map((curr) => (
+            <MenuItem value={curr} key={curr}>
+              {curr}
+            </MenuItem>
+          ))}
+        </Select>
+        <p>Price: ${price}</p>
+      </FormControl>
+    </Box> */
